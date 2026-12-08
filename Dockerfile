@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/tmp/composer-cache,sharing=locked \
 # base: minimal PHP CLI runtime shared by build and runtime stages.
 # No compilers, no dev tools, no Composer binary ships in the final image.
 # ---------------------------------------------------------------------------
-FROM php:8.5-cli-alpine@sha256:1b413e16d0cb7eeba41057586d782e662f99079f2f260e368b0d64169e966404 AS base
+FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 AS base
 WORKDIR /app
 
 # Core extensions required by illuminate/support and symfony/http-foundation.
@@ -76,7 +76,7 @@ RUN chmod +x /entrypoint.sh
 # A non-zero exit here is the honest Phase 5 baseline and is NOT a Dockerfile
 # defect — it records pre-existing test failures for later phases to fix.
 # ---------------------------------------------------------------------------
-FROM php:8.5-cli@sha256:e33c9c494e41d56e18c4e9609b98dbdeac68682916cd7d2917582492a6e15618 AS test
+FROM php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 AS test
 WORKDIR /app
 
 RUN apt-get update \
