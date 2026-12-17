@@ -7,7 +7,7 @@
 # deps: resolve and install production dependencies only.
 # BuildKit cache mount keeps the Composer cache across builds.
 # ---------------------------------------------------------------------------
-FROM composer:2@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS deps
+FROM composer:2@sha256:d301f89c4b4af25be5c735b80cac42e3caaa06c638006b10fa81ab39c4d92646 AS deps
 WORKDIR /app
 
 COPY composer.json ./
