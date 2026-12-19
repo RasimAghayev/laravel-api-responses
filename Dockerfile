@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/tmp/composer-cache,sharing=locked \
 # base: minimal PHP CLI runtime shared by build and runtime stages.
 # No compilers, no dev tools, no Composer binary ships in the final image.
 # ---------------------------------------------------------------------------
-FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 AS base
+FROM php:8.6-cli-alpine@sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a AS base
 WORKDIR /app
 
 # Core extensions required by illuminate/support and symfony/http-foundation.
