@@ -76,7 +76,7 @@ RUN chmod +x /entrypoint.sh
 # A non-zero exit here is the honest Phase 5 baseline and is NOT a Dockerfile
 # defect — it records pre-existing test failures for later phases to fix.
 # ---------------------------------------------------------------------------
-FROM php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 AS test
+FROM php:8.6-cli@sha256:e07e7ea88a64660705bd6e63c6d2386d56fa8bc969e3d3be1eb2702e287c7903 AS test
 WORKDIR /app
 
 RUN apt-get update \
