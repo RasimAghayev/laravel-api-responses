@@ -7,7 +7,7 @@
 # deps: resolve and install production dependencies only.
 # BuildKit cache mount keeps the Composer cache across builds.
 # ---------------------------------------------------------------------------
-FROM composer:2@sha256:faffbcaa22e8687143d4d26d474105f78a9ab13cd2835e3292b52d2768d75e50 AS deps
+FROM composer:2@sha256:e9b7acaf51666397cca0df2e570b7e1bf01a3bb8154737244025b6e215baaa0e AS deps
 WORKDIR /app
 
 COPY composer.json ./
@@ -25,7 +25,7 @@ RUN --mount=type=cache,target=/tmp/composer-cache,sharing=locked \
 # base: minimal PHP CLI runtime shared by build and runtime stages.
 # No compilers, no dev tools, no Composer binary ships in the final image.
 # ---------------------------------------------------------------------------
-FROM php:8.6-cli-alpine@sha256:ca671116dd094a156512b434feecf5b5c36864b06813135e356d3259fd453b19 AS base
+FROM php:8.6-cli-alpine@sha256:f8de47c5fe9444c5f58d92e16955465c31a6fe7667e0324eaf6d72ac8e54905a AS base
 WORKDIR /app
 
 # Core extensions required by illuminate/support and symfony/http-foundation.
@@ -76,7 +76,7 @@ RUN chmod +x /entrypoint.sh
 # A non-zero exit here is the honest Phase 5 baseline and is NOT a Dockerfile
 # defect — it records pre-existing test failures for later phases to fix.
 # ---------------------------------------------------------------------------
-FROM php:8.6-cli@sha256:9bc69093cdff73d2dcf12bc34f4c308b8496a27dc3e6a4d0c332877289c6bf13 AS test
+FROM php:8.6-cli@sha256:a0db6ef9e38b73a8f87ea30c1797bbb7425f4213488c98d43a25d989916b0a50 AS test
 WORKDIR /app
 
 RUN apt-get update \
